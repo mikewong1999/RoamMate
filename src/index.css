@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* 這裡就是 Tailwind v4 定義自定義顏色的地方，非常直觀 */
+@theme {
+  --color-brand-bg: #F7F4EB;
+  --color-brand-primary: #8DBA5E;
+  --color-brand-secondary: #B89060;
+  --color-brand-text: #5D574F;
+  --color-brand-shadow: #E0E5D5;
+  --radius-ac: 2rem;
+}
+
+/* 這裡寫我們自定義的「動森風」元件 */
+@layer components {
+  /* 圓角卡片 */
+  .ac-card {
+    background-color: white;
+    border-radius: var(--radius-ac);
+    border: 2px solid var(--color-brand-shadow);
+    padding: 1.25rem;
+    box-shadow: 4px 4px 0px var(--color-brand-shadow);
+    transition: all 0.2s;
+  }
+  
+  /* 按鈕 */
+  .ac-btn {
+    background-color: var(--color-brand-primary);
+    color: white;
+    font-weight: bold;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    box-shadow: 4px 4px 0px var(--color-brand-shadow);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.1s;
+  }
+
+  .ac-btn:active {
+    box-shadow: 0px 0px 0px var(--color-brand-shadow);
+    transform: translate(2px, 2px);
+  }
+}
+
+/* 設定全螢幕背景 */
+@layer base {
+  body {
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-text);
+    /* 點狀底紋 */
+    background-image: radial-gradient(var(--color-brand-shadow) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
